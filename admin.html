@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Admin | Nusantara Rasa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            /* PALET WARNA SAMA */
+            --primary-color: #004D40; 
+            --secondary-color: #A5D6A7; 
+            --background-light: #FAF0E6;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background-light);
+            color: #333;
+        }
+
+        .text-primary { color: var(--primary-color); }
+        .bg-primary { background-color: var(--primary-color); }
+
+        .admin-card {
+            background-color: white;
+            border-left: 5px solid var(--primary-color);
+            padding: 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .status-badge-pending {
+            background-color: #ffda6a;
+            color: #9c6e00;
+        }
+        .status-badge-processing {
+            background-color: #a5d6a7;
+            color: #004D40;
+        }
+        .status-badge-done {
+            background-color: #81c784;
+            color: #1b5e20;
+        }
+    </style>
+</head>
+
+<body onload="renderOrders()">
+
+    <nav class="sticky top-0 z-20 bg-primary shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0">
+                    <span class="text-2xl font-bold text-white">Nusantara Admin</span>
+                    <span class="text-sm font-medium text-secondary">Dashboard</span>
+                </div>
+                <button onclick="clearAllData()" class="text-white hover:text-red-300 transition duration-300 text-sm font-medium flex items-center">
+                    <i class="fas fa-trash-alt mr-2"></i> Hapus Semua Pesanan
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+        <header class="mb-10 text-center">
+            <h1 class="text-4xl font-extrabold text-gray-800 flex items-center justify-center">
+                <i class="fas fa-box-open text-primary mr-3"></i> Daftar Pesanan Masuk
+            </h1>
+            <p class="mt-3 text-xl text-gray-500">Total <span id="totalOrderCount" class="font-bold text-primary">0</span> Pesanan Menunggu Diproses.</p>
+        </header>
+
+        <div id="ordersContainer" class="space-y-8">
+            <div id="loadingMessage" class="text-center py-20 text-gray-500">
+                <i class="fas fa-spinner fa-spin text-4xl text-primary"></i>
+                <p class="mt-3">Memuat data pesanan...</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="detailModal" class="fixed inset-0 bg-black bg-opacity-75 hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-lg shadow-2xl w-full max-w-lg p-6 relative">
+            <button onclick="document.getElementById('detailModal').classList.add('hidden')" class="absolute top-4 right-4 text-gray-500 hover:text-gray-900 text-2xl">&times;</button>
+            <h3 class="text-2xl font-bold text-primary mb-4 border-b pb-2">Detail Pesanan <span id="detailOrderId"></span></h3>
+            <div id="detailContent" class="space-y-3">
+                </div>
+            <button onclick="document.getElementById('detailModal').classList.add('hidden')" class="mt-6 w-full py-2 bg-primary text-white rounded hover:bg-green-700 transition">Tutup</button>
+        </div>
+    </div>
+
+    <script src="admin-script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sajian Khas Nusantara | Menu Makanan Tradisional Indonesia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+         :root {
+            /* PALET WARNA BARU: Biru Bahari, Sage, dan Krem */
+            --primary-color: #004D40; /* Biru Bahari Gelap */
+            --secondary-color: #A5D6A7; /* Hijau Sage Cerah */
+            --background-light: #FAF0E6; /* Krem Linen */
+            --whatsapp-color: #25D366; /* Tetap hijau klasik WA */
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background-light);
+            color: #333;
+        }
+        
+        .page-container {
+            width: 100%;
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+        }
+        
+        .header-bg {
+            /* Mengubah warna latar belakang yang dipakai di header */
+            background-color: #D3E0E2; 
+            background-attachment: fixed;
+            background-image: url('nusantara.jpg');
+            background-size: cover;
+            background-position: center 30%;
+            height: 60vh;
+            position: relative;
+        }
+
+        /* CSS BARU UNTUK HEADER MENU */
+        .menu-header-bg {
+            background: linear-gradient(180deg, var(--background-light) 0%, #E8F5E9 100%);
+            padding: 3rem 0;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 5px solid var(--secondary-color);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* Simulasi Elemen Ilustrasi Halus (Batik/Pola Daun) */
+        .menu-header-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            /* Menggunakan gradasi radial untuk simulasi pola halus */
+            background: radial-gradient(circle, var(--secondary-color) 2%, transparent 3%),
+                        linear-gradient(45deg, var(--background-light) 50%, transparent 50%);
+            background-size: 80px 80px; 
+            opacity: 0.1;
+            z-index: 0;
+        }
+
+        /* ANIMASI JUDUL */
+        @keyframes slideInDown {
+            0% { opacity: 0; transform: translateY(-50px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes slideInUp {
+            0% { opacity: 0; transform: translateY(50px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-title {
+            animation: slideInDown 0.8s ease-out forwards;
+        }
+
+        .animate-description {
+            animation: slideInDown 1s ease-out 0.2s forwards;
+            opacity: 0; /* Mulai tersembunyi */
+        }
+
+        .animate-filter {
+            animation: slideInUp 1.2s ease-out 0.4s forwards;
+            opacity: 0; /* Mulai tersembunyi */
+        }
+        
+        /* EFEK Ikon Goyang */
+        @keyframes shake {
+            0%, 100% { transform: rotate(0deg); }
+            10%, 30%, 50%, 70%, 90% { transform: rotate(-5deg); }
+            20%, 40%, 60%, 80% { transform: rotate(5deg); }
+        }
+
+        .shake-icon {
+            display: inline-block;
+            animation: shake 2s infinite ease-in-out;
+        }
+
+        /* Kelas untuk menempatkan judul di tengah */
+        .centered-title-container {
+            display: flex;
+            justify-content: center;
+            width: 100%;
+            margin-bottom: 0.5rem; 
+            position: relative; /* Penting untuk z-index di atas ::before */
+            z-index: 1;
+        }
+
+        .centered-title {
+            text-align: center;
+            display: flex;
+            align-items: center;
+            padding-left: 0;
+            border-left: none;
+            padding-bottom: 5px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1); /* Bayangan lembut */
+        }
+        
+        .line-decoration {
+            width: 150px;
+            height: 2px;
+            background: repeating-linear-gradient(to right, var(--primary-color), var(--primary-color) 5px, transparent 5px, transparent 10px);
+            opacity: 0.6;
+            margin: 0.5rem auto 1.5rem;
+        }
+        
+        /* AKHIR CSS BARU UNTUK HEADER MENU */
+        
+        .menu-card {
+            transition: transform .3s ease, box-shadow .3s ease, opacity .5s;
+            height: 100%;
+            border-bottom: 4px solid var(--secondary-color);
+            background: linear-gradient(180deg, white 90%, var(--secondary-color) 100%);
+        }
+        
+        .menu-card:hover {
+            transform: translateY(-8px); 
+            box-shadow: 0 15px 30px rgba(0, 0, 0, .15); 
+            background: linear-gradient(180deg, white 90%, var(--primary-color) 100%);
+        }
+        
+        .text-primary {
+            color: var(--primary-color);
+        }
+        
+        .bg-primary {
+            background-color: var(--primary-color);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 9999px;
+            font-weight: 600;
+            transition: background-color .3s;
+        }
+        
+        .btn-primary:hover {
+            background-color: #00382E; /* Darker Primary */
+        }
+        
+        #floating-order-box {
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+        }
+        
+        #whatsapp-button {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 50;
+            background-color: var(--whatsapp-color);
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .25);
+            transition: transform .3s;
+        }
+        
+        #whatsapp-button:hover {
+            transform: scale(1.1);
+        }
+        
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, .8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            backdrop-filter: blur(8px);
+            overflow-y: auto;
+            opacity: 0;
+            transition: opacity 0.3s ease-out;
+        }
+
+        .modal.is-open {
+            opacity: 1;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 1rem;
+            max-width: 90%;
+            max-height: 90%;
+            overflow-y: auto;
+            padding: 2rem;
+            position: relative;
+            margin: 20px 0;
+            transform: scale(0.95);
+            transition: transform 0.3s ease-out;
+        }
+
+        .modal.is-open .modal-content {
+            transform: scale(1);
+        }
+        
+        .spinner {
+            border: 4px solid rgba(0, 0, 0, .1);
+            border-left-color: var(--primary-color);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        
+        .line-clamp-2 {
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .login-image-side {
+            /* Mengubah warna latar belakang image */
+            background-image: url('nusantara.jpg');
+            background-size: cover;
+            background-position: center;
+        }
+        
+        @media (max-width:640px) {
+            .header-bg {
+                height: 40vh;
+                background-position: center 50%;
+            }
+            #floating-order-box {
+                width: 90%;
+                top: 75%;
+                transform: translate(-50%, -75%);
+            }
+            #whatsapp-button {
+                width: 50px;
+                height: 50px;
+                bottom: 15px;
+                right: 15px;
+            }
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary': 'var(--primary-color)',
+                        'secondary': 'var(--secondary-color)',
+                        'bg-light': 'var(--background-light)',
+                        'whatsapp': 'var(--whatsapp-color)'
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body onload="initializeApp()">
+
+    <div id="loginModal" class="modal">
+        <div class="modal-content w-11/12 md:w-3/4 max-w-4xl p-0 overflow-hidden shadow-2xl">
+            <button onclick="closeModal('loginModal')" class="absolute top-4 right-4 text-3xl text-gray-500 hover:text-primary z-10">&times;</button>
+            <div class="grid grid-cols-1 md:grid-cols-2 h-full">
+                <div class="login-image-side hidden md:block p-8 relative">
+                    <div class="absolute inset-0 bg-black opacity-30"></div>
+                    <div class="relative text-white flex flex-col justify-center h-full">
+                        <h2 class="text-4xl font-extrabold mb-4">Nikmati Cita Rasa!</h2>
+                        <p class="text-lg">Masuk untuk melihat riwayat pesanan dan penawaran spesial.</p>
+                    </div>
+                </div>
+                <div class="p-8 md:p-12 flex flex-col justify-center">
+                    <h2 class="text-3xl font-bold text-gray-800 mb-2">Hai, Apa Kabar?</h2>
+                    <p class="text-gray-500 mb-6">Masuk untuk lanjutkan pemesanan. Belum punya akun? <a href="#" class="text-primary hover:underline font-semibold">Daftar</a></p>
+                    <form class="space-y-4">
+                        <input type="email" placeholder="Email" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary" required>
+                        <div class="relative">
+                            <input type="password" placeholder="Password" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary" required>
+                            <i class="fas fa-eye absolute right-3 top-3.5 text-gray-400 cursor-pointer"></i>
+                        </div>
+                        <div class="flex justify-between items-center text-sm">
+                            <label class="flex items-center text-gray-600">
+                                <input type="checkbox" class="rounded text-primary focus:ring-primary mr-2"> Ingat Saya
+                            </label>
+                            <a href="#" class="text-sm text-primary hover:underline">Lupa Password?</a>
+                        </div>
+                        <button type="submit" class="w-full btn-primary text-lg py-3">Masuk</button>
+                    </form>
+                    <div class="text-center my-6"><span class="text-gray-400 text-sm">atau masuk melalui</span></div>
+                    <div class="flex space-x-4">
+                        <button class="flex-1 flex items-center justify-center p-3 border border-gray-300 rounded-lg text-blue-600 hover:bg-gray-50 transition"><i class="fab fa-facebook-f mr-2"></i> Facebook</button>
+                        <button class="flex-1 flex items-center justify-center p-3 border border-gray-300 rounded-lg text-red-500 hover:bg-gray-50 transition"><i class="fab fa-google mr-2"></i> Google</button>
+                    </div>
+                    <div class="text-center mt-6 text-sm"><a href="#" class="text-gray-500 hover:underline">Hubungi Kami</a> | <a href="#" class="text-gray-500 hover:underline">Bantuan</a></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="cartModal" class="modal">
+        <div class="modal-content w-full md:w-1/3 max-w-lg shadow-2xl">
+            <button onclick="closeModal('cartModal')" class="absolute top-4 right-4 text-2xl text-gray-500 hover:text-primary z-50">&times;</button>
+            
+            <div class="flex items-center mb-6 border-b border-secondary/50 pb-4">
+                <i class="fas fa-shopping-basket text-4xl text-primary mr-3"></i>
+                <div>
+                    <h2 class="text-3xl font-extrabold text-gray-800">Keranjang Belanja</h2>
+                    <p class="text-sm text-gray-500">Siap untuk Checkout!</p>
+                </div>
+            </div>
+            <ul id="cartItemsList" class="divide-y divide-gray-100 max-h-96 overflow-y-auto pr-2"></ul>
+
+            <div class="mt-8 pt-4 border-t-4 border-primary/50 bg-primary/10 p-4 rounded-lg flex justify-between items-center">
+                <span class="text-xl font-extrabold text-gray-800">TOTAL HARGA:</span>
+                <span id="cartTotal" class="text-3xl font-extrabold text-primary">Rp 0</span>
+            </div>
+            
+            <button onclick="showPaymentOptions()" class="mt-6 w-full btn-primary text-lg py-3 flex items-center justify-center transition duration-300 hover:opacity-90">
+                <i class="fas fa-credit-card mr-2"></i> Lanjutkan Pembayaran
+            </button>
+        </div>
+    </div>
+
+    <div id="quantityModal" class="modal">
+        <div class="modal-content w-full md:w-1/3 max-w-md shadow-2xl">
+            <button onclick="closeModal('quantityModal')" class="absolute top-4 right-4 text-2xl text-gray-500 hover:text-primary">&times;</button>
+            <h2 id="quantityModalTitle" class="text-2xl font-bold text-gray-800 mb-2">Pesan Menu</h2>
+            <p id="quantityModalPrice" class="text-xl text-primary font-bold mb-4">Rp 0</p>
+            <img id="quantityModalImage" class="w-full h-40 object-cover rounded-lg mb-6 border border-gray-200" src="" alt="Gambar Menu">
+            <div class="flex items-center justify-center space-x-4 mb-8">
+                <button onclick="changeQuantity(-1)" class="p-3 bg-gray-200 rounded-full hover:bg-gray-300 transition"><i class="fas fa-minus text-lg text-gray-700"></i></button>
+                <input id="quantityInput" type="number" value="1" min="1" onchange="updateQuantityTotal()" class="w-20 text-center text-2xl font-bold border-2 border-gray-300 rounded-lg py-1 focus:border-primary focus:ring-0">
+                <button onclick="changeQuantity(1)" class="p-3 bg-primary rounded-full hover:bg-gray-700 transition"><i class="fas fa-plus text-lg text-white"></i></button>
+            </div>
+            <div class="flex justify-between items-center border-t pt-4 mb-6">
+                <span class="text-lg font-medium text-gray-700">Total Harga:</span>
+                <span id="quantityModalTotalPrice" class="text-2xl font-extrabold text-primary">Rp 0</span>
+            </div>
+            <button onclick="addItemToCart()" class="w-full btn-primary text-lg py-3">Tambahkan ke Keranjang</button>
+        </div>
+    </div>
+
+    <div id="detailModal" class="modal">
+        <div class="modal-content w-full md:w-2/3 lg:w-1/2 shadow-2xl">
+            <button onclick="closeModal('detailModal')" class="absolute top-4 right-4 text-2xl text-gray-500 hover:text-primary">&times;</button>
+            <h2 id="detailModalTitle" class="text-3xl font-extrabold text-gray-800 mb-4 text-primary">Detail Menu</h2>
+             <img id="detailDishImage" class="w-full h-48 object-cover rounded-lg mb-6 border border-gray-200" src="" alt="Gambar Menu">
+            <div id="spinner" class="flex flex-col justify-center items-center py-8" style="display:none;">
+                <div class="spinner"></div>
+                <p class="mt-4 text-gray-600">Memuat Fakta Menarik dan Deskripsi dari LLM...</p>
+            </div>
+            <div id="detailModalContent" class="text-gray-700 leading-relaxed"></div>
+        </div>
+    </div>
+    
+    <div id="qrisModal" class="modal">
+        <div class="modal-content w-full md:w-1/3 max-w-md shadow-2xl">
+            <button onclick="closeModal('qrisModal')" class="absolute top-4 right-4 text-2xl text-gray-500 hover:text-primary">&times;</button>
+            <h2 class="text-3xl font-extrabold text-primary mb-2 flex items-center">
+                <i class="fas fa-qrcode mr-2"></i> Pembayaran QRIS
+            </h2>
+            <p class="text-gray-500 mb-6">Scan QR Code di bawah menggunakan aplikasi yang didukung.</p>
+
+            <div class="p-4 mb-6 bg-secondary/30 rounded-lg border-l-4 border-primary flex justify-between">
+                <span class="text-lg font-semibold text-gray-700">Total Pembayaran:</span>
+                <span id="qrisTotalDisplay" class="text-2xl font-extrabold text-primary">Rp 0</span>
+            </div>
+            
+            <div class="text-center mb-6 p-4 border rounded-lg bg-white shadow-inner">
+                <img src="https://placehold.co/300x300/A5D6A7/004D40?text=SCAN+QRIS+DI+SINI" alt="QRIS Code" class="w-4/5 mx-auto rounded-lg border-2 border-gray-200">
+                <p class="text-sm font-medium text-gray-600 mt-3">Merchant: Nusantara Rasa</p>
+            </div>
+
+            <h3 class="text-xl font-bold text-gray-800 mb-4 border-b pb-2">Didukung oleh:</h3>
+
+            <div class="space-y-4">
+                <div class="border rounded-lg p-3 bg-gray-50">
+                    <p class="font-semibold text-gray-700 mb-2">Bank</p>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="text-sm px-3 py-1 bg-blue-100 text-blue-700 rounded-full font-medium">BCA</span>
+                        <span class="text-sm px-3 py-1 bg-red-100 text-red-700 rounded-full font-medium">Mandiri</span>
+                        <span class="text-sm px-3 py-1 bg-green-100 text-green-700 rounded-full font-medium">BRI</span>
+                        <span class="text-sm px-3 py-1 bg-yellow-100 text-yellow-700 rounded-full font-medium">BNI</span>
+                        <span class="text-sm px-3 py-1 bg-teal-100 text-teal-700 rounded-full font-medium">BSI</span>
+                    </div>
+                </div>
+
+                <div class="border rounded-lg p-3 bg-gray-50">
+                    <p class="font-semibold text-gray-700 mb-2">E-Wallet</p>
+                    <div class="flex flex-wrap gap-3">
+                        <span class="text-sm px-3 py-1 bg-purple-100 text-purple-700 rounded-full font-medium">Dana</span>
+                        <span class="text-sm px-3 py-1 bg-green-100 text-green-700 rounded-full font-medium">Gopay</span>
+                        <span class="text-sm px-3 py-1 bg-blue-100 text-blue-700 rounded-full font-medium">OVO</span>
+                    </div>
+                </div>
+            </div>
+
+            <button onclick="showPaymentOptions()" class="mt-6 w-full bg-green-600 text-white btn-primary text-lg py-3 flex items-center justify-center transition duration-300 hover:bg-green-700">
+                <i class="fas fa-check-circle mr-2"></i> Konfirmasi Pembayaran Selesai
+            </button>
+            <button onclick="closeModal('qrisModal')" class="mt-3 w-full text-gray-500 hover:text-primary transition duration-300 text-sm">Kembali ke Keranjang</button>
+        </div>
+    </div>
+    <nav class="sticky top-0 z-20 bg-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0 cursor-pointer" onclick="navigateTo('home-page')">
+                    <span class="text-2xl font-bold text-primary">Nusantara</span>
+                    <span class="text-sm font-medium text-secondary">Rasa</span>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="#about-us" class="text-gray-600 hover:text-primary font-medium hidden sm:inline transition duration-300">Tentang Kami</a>
+                    <button onclick="navigateTo('all-menu-page')" class="text-gray-600 hover:text-primary font-medium hidden sm:inline transition duration-300">Menu</button>
+                    <button onclick="openModal('cartModal')" class="relative p-2 text-gray-600 hover:text-primary rounded-full hover:bg-gray-100 transition duration-300">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span id="cartCount" class="absolute top-0 right-0 bg-red-500 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center transform translate-x-1/4 -translate-y-1/4 transition duration-300" style="display:none;">0</span>
+                    </button>
+                    <button onclick="openModal('loginModal')" class="btn-primary flex items-center transition duration-300 hover:shadow-lg">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd" /></svg> Masuk
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div id="home-page" class="page-container">
+        <header class="header-bg flex items-center justify-center p-4">
+            <div class="absolute inset-0 bg-black bg-opacity-30"></div>
+            <div class="relative max-w-5xl mx-auto text-center p-4 md:p-8 transform translate-y-[-20px] opacity-0 transition-all duration-1000" id="header-content">
+                <h1 class="text-5xl md:text-6xl font-extrabold text-white mb-4 drop-shadow-xl"></h1>
+                <p class="text-xl text-white font-light mb-8 drop-shadow-lg">Dalam Kemasan Praktis & Higienis</p>
+                <a href="#menu" class="btn-primary bg-secondary text-primary hover:bg-green-600 hover:text-white transition duration-300 inline-flex items-center">
+                    Lihat Menu Sekarang <i class="fas fa-arrow-down ml-2"></i>
+                </a>
+            </div>
+
+            <div id="floating-order-box" class="absolute bg-white p-6 md:p-8 rounded-xl shadow-2xl w-11/12 max-w-md border-t-4 border-primary transition duration-500">
+                <h2 class="text-xl font-bold text-gray-800 mb-4 text-center">Bingung mau pesan apa?</h2>
+                <p class="text-sm text-gray-500 mb-6 text-center">Yuk, cari tahu menu terbaik untukmu!</p>
+                <div class="space-y-4">
+                    <div class="flex space-x-4">
+                        <select id="locationFilter" class="flex-initial w-1/2 p-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary transition duration-300">
+                            <option value="" disabled selected>Pilih Lokasi</option>
+                            <optgroup label="Indonesia">
+                                <option>Jl. Jendral Sudirman No. 40, Cikokol</option>
+                                <option>Jakarta Selatan</option>
+                                <option>Bandung Kota</option>
+                            </optgroup>
+                            <optgroup label="ASEAN">
+                                <option>Malaysia</option>
+                                <option>Singapura</option>
+                                <option>Thailand</option>
+                                <option>Filipina</option>
+                                <option>Brunei Darussalam</option>
+                                <option>Vietnam</option>
+                                <option>Laos</option>
+                                <option>Kamboja</option>
+                                <option>Myanmar</option>
+                            </optgroup>
+                        </select>
+                        <select id="homeCategoryFilter" class="flex-initial w-1/2 p-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary transition duration-300">
+                            <option value="Semua" selected>Kategori Makanan</option>
+                            <option value="NasiLauk">Hidangan Utama (Nasi & Lauk)</option>
+                            <option value="Kuah">Aneka Kuah & Soto</option>
+                            <option value="Jajanan">Jajanan & Camilan</option>
+                            <option value="Minuman">Minuman Segar</option>
+                        </select>
+                    </div>
+                    <button onclick="searchBestMenu()" class="w-full btn-primary text-lg flex items-center justify-center transition duration-300">Cari Menu Terbaik</button>
+                </div>
+            </div>
+        </header>
+
+        <section id="menu" class="py-24 bg-bg-light">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-32 sm:pt-16">
+                <h2 class="text-4xl font-extrabold text-center text-gray-800 mb-10">Menu Favorit Nusantara ✨</h2>
+                <p class="text-center text-gray-500 mb-12 max-w-2xl mx-auto">Pilihan terbaik yang paling digemari pelanggan kami. Cicipi rasa otentik yang cocok untuk segala acara Anda.</p>
+
+                <div id="favorite-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    
+                    <div class="menu-card bg-white rounded-xl shadow-xl overflow-hidden flex flex-col items-center p-6 text-center border-b-4 border-secondary/50">
+                        <img id="img-nasi-lengkap-ayam-geprek" 
+                             src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSM3_Ufct456Z73DKtQzLXY2YZWjH44SriNvw&s" 
+                             alt="Nasi Lengkap Ayam Geprek" 
+                             class="w-full h-48 object-cover rounded-lg mb-4 border-4 border-gray-100/50">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Nasi Lengkap Ayam Geprek</h3>
+                        <p class="text-sm text-gray-600 h-10 line-clamp-2 mb-4" id="desc-nasi-lengkap-ayam-geprek"></p>
+                        <span class="text-2xl font-bold text-primary mt-auto" id="price-nasi-lengkap-ayam-geprek"></span>
+                        <button onclick="showQuantityModal('Nasi Lengkap Ayam Geprek')" class="mt-4 w-full btn-primary text-sm">Pesan Yuk</button>
+                        <button onclick="showDishDetail('Nasi Lengkap Ayam Geprek')" class="mt-2 w-full text-primary hover:text-secondary text-xs font-semibold">Lihat Detail Menu</button>
+                    </div>
+
+                    <div class="menu-card bg-white rounded-xl shadow-xl overflow-hidden flex flex-col items-center p-6 text-center border-b-4 border-secondary/50">
+                        <img id="img-nasi-lengkap-rendang-daging" 
+                             src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTxreD5hEmebFsBcq_SFdxa2QM6GlRcGzpabA&s" 
+                             alt="Nasi Lengkap Rendang Daging" 
+                             class="w-full h-48 object-cover rounded-lg mb-4 border-4 border-gray-100/50">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Nasi Lengkap Rendang Daging</h3>
+                        <p class="text-sm text-gray-600 h-10 line-clamp-2 mb-4" id="desc-nasi-lengkap-rendang-daging"></p>
+                        <span class="text-2xl font-bold text-primary mt-auto" id="price-nasi-lengkap-rendang-daging"></span>
+                        <button onclick="showQuantityModal('Nasi Lengkap Rendang Daging')" class="mt-4 w-full btn-primary text-sm">Pesan Yuk</button>
+                        <button onclick="showDishDetail('Nasi Lengkap Rendang Daging')" class="mt-2 w-full text-primary hover:text-secondary text-xs font-semibold">Lihat Detail Menu</button>
+                    </div>
+
+                    <div class="menu-card bg-white rounded-xl shadow-xl overflow-hidden flex flex-col items-center p-6 text-center border-b-4 border-secondary/50">
+                        <img id="img-nasi-lengkap-sate-ayam-madura" 
+                             src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSHtNaCVQ5DrB3D6yp6XZby18LjdIG87E1kog&s" 
+                             alt="Nasi Lengkap Sate Ayam Madura" 
+                             class="w-full h-48 object-cover rounded-lg mb-4 border-4 border-gray-100/50">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-2">Nasi Lengkap Sate Ayam Madura</h3>
+                        <p class="text-sm text-gray-600 h-10 line-clamp-2 mb-4" id="desc-nasi-lengkap-sate-ayam-madura"></p>
+                        <span class="text-2xl font-bold text-primary mt-auto" id="price-nasi-lengkap-sate-ayam-madura"></span>
+                        <button onclick="showQuantityModal('Nasi Lengkap Sate Ayam Madura')" class="mt-4 w-full btn-primary text-sm">Pesan Yuk</button>
+                        <button onclick="showDishDetail('Nasi Lengkap Sate Ayam Madura')" class="mt-2 w-full text-primary hover:text-secondary text-xs font-semibold">Lihat Detail Menu</button>
+                    </div>
+                </div>
+
+                <div class="text-center mt-12">
+                    <button onclick="navigateTo('all-menu-page')" class="btn-primary inline-block text-lg transition duration-300">Lihat Semua Menu</button>
+                </div>
+            </div>
+        </section>
+        
+        <section id="about-us" class="py-20 bg-primary/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center gap-10">
+                <div class="md:w-1/2">
+                    <h2 class="text-4xl font-extrabold text-primary mb-4 border-b-4 border-secondary pb-2 inline-block">Tentang Nusantara Rasa</h2>
+                    <p class="text-gray-700 text-lg mb-4 leading-relaxed">
+                        Kami adalah perwujudan dari kecintaan terhadap warisan kuliner Indonesia. 
+                        <strong>Nusantara Rasa</strong> didirikan dengan satu misi: menyajikan cita rasa autentik 
+                        hidangan tradisional dari Sabang sampai Merauke dalam kemasan yang modern, praktis, dan higienis.
+                    </p>
+                    <p class="text-gray-700 leading-relaxed mb-6">
+                        Setiap resep diolah dari bumbu rempah pilihan, dimasak oleh koki berpengalaman, 
+                        dan disiapkan agar Anda dapat menikmati kehangatan masakan rumahan kapan saja. 
+                        Kami percaya bahwa makanan adalah jembatan budaya, dan kami bangga menjadi jembatan tersebut.
+                    </p>
+                    <a href="https://wa.me/6285778559496?text=Halo%20Nusantara%20Rasa,%20saya%20ingin%20tahu%20lebih%20banyak." target="_blank" class="text-primary hover:text-secondary font-semibold flex items-center transition duration-300">
+                        <i class="fab fa-whatsapp mr-2"></i> Hubungi Kami untuk Pesanan Besar
+                    </a>
+                </div>
+                <div class="md:w-1/2 w-full">
+                    <img src="https://cloud.jpnn.com/photo/arsip/normal/2022/08/06/menu-makanan-khas-thailand-foto-sans-thai-iocfl-5jiy.jpg" 
+                         alt="Ilustrasi Rempah Indonesia" 
+                         class="w-full h-auto object-cover rounded-xl shadow-2xl border-4 border-white">
+                </div>
+            </div>
+        </section>
+        <section class="py-16 bg-white border-t border-gray-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h3 class="text-xl font-semibold text-gray-700 mb-8">Dipercaya oleh ribuan pelanggan di seluruh Indonesia.</h3>
+                <div class="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-75">
+                    <img src="https://placehold.co/100x40/FFF/666?text=Partner+1" alt="Partner 1" class="h-10 object-contain grayscale hover:grayscale-0 transition-all duration-300">
+                    <img src="https://placehold.co/100x40/FFF/666?text=Partner+2" alt="Partner 2" class="h-10 object-contain grayscale hover:grayscale-0 transition-all duration-300">
+                    <img src="https://placehold.co/100x40/FFF/666?text=Partner+3" alt="Partner 3" class="h-10 object-contain grayscale hover:grayscale-0 transition-all duration-300">
+                    <img src="https://placehold.co/100x40/FFF/666?text=Partner+4" alt="Partner 4" class="h-10 object-contain grayscale hover:grayscale-0 transition-all duration-300">
+                </div>
+                <div class="mt-12 text-sm text-gray-500">
+                    <p>&copy; 2025 Nusantara Rasa. Semua Hak Dilindungi.</p>
+                    <p class="mt-2">Jl. Jendral Sudirman No. 40, Modern Cikokol, Tangerang.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="all-menu-page" class="page-container hidden bg-bg-light min-h-screen">
+        
+        <div class="menu-header-bg">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <button onclick="navigateTo('home-page')" class="text-primary font-medium mb-6 flex items-center hover:underline transition duration-300">
+                    <i class="fas fa-arrow-left mr-2"></i> Kembali ke Beranda
+                </button>
+
+                <h1 class="text-4xl sm:text-5xl font-extrabold text-center text-primary animate-title">
+                    <span class="relative inline-block" style="top: -5px;">Semua Menu Nusantara</span>
+                </h1>
+                
+                <div class="line-decoration"></div> 
+                
+                <p class="text-center text-xl text-gray-600 mb-8 max-w-2xl mx-auto animate-description">
+                    Jelajahi kelezatan dan keragaman hidangan tradisional Indonesia, dari yang manis hingga pedas.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row justify-center items-center mb-12 space-y-4 sm:space-y-0 sm:space-x-4 animate-filter">
+                    <label for="categoryFilter" class="text-lg font-medium text-gray-700">Filter Kategori:</label>
+                    <select id="categoryFilter" onchange="renderAllMenu(this.value)" class="p-3 border border-gray-300 rounded-lg focus:ring-primary focus:border-primary w-full sm:w-auto transition duration-300">
+                        <option value="Semua">Semua Kategori</option>
+                        <option value="NasiLauk">Hidangan Utama (Nasi & Lauk)</option>
+                        <option value="Kuah">Aneka Kuah & Soto</option>
+                        <option value="Jajanan">Jajanan & Camilan</option>
+                        <option value="Minuman">Minuman Segar</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+            <div id="menuSectionsContainer" class="mt-6">
+            </div>
+        </div>
+    </div>
+
+    <a id="whatsapp-button" href="https://wa.me/6285778559496?text=Halo%20Nusantara%20Rasa,%20saya%20ingin%20memesan%20makanan." target="_blank" rel="noopener noreferrer" title="Pesan via WhatsApp">
+        <i class="fab fa-whatsapp text-white text-3xl"></i>
+    </a>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
